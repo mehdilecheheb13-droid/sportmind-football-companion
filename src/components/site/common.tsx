@@ -1,4 +1,5 @@
 import { FlaskConical } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { Team } from "@/data/demo";
 import { Logo } from "./Logo";
@@ -73,6 +74,7 @@ export function SiteFooter() {
           Prototype universitaire. Toutes les données (scores, classements, statistiques) sont des
           données de démonstration, sans lien avec des résultats réels en direct.
         </p>
+        <Link to="/a-propos" className="shrink-0 font-semibold transition-colors hover:text-foreground">À propos</Link>
       </div>
     </footer>
   );

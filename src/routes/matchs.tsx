@@ -11,6 +11,8 @@ export const Route = createFileRoute("/matchs")({
       { name: "description", content: "Liste de matchs de démonstration : résultats fictifs et calendrier à venir, filtrables par équipe." },
       { property: "og:title", content: "Matchs — SportMind AI" },
       { property: "og:description", content: "Résultats fictifs et calendrier de démonstration." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Matchs,
@@ -42,7 +44,7 @@ function Matchs() {
       <PageHeader
         eyebrow="Calendrier"
         title="Matchs"
-        description="Rencontres fictives entre les clubs suivis. Les scores ne correspondent à aucun résultat réel."
+        description="Données de démonstration : rencontres et scores fictifs, sans lien avec des résultats réels. Aucun match n’est suivi en direct."
       />
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -104,7 +106,7 @@ function MatchCard({ m, open, onToggle }: { m: Match; open: boolean; onToggle: (
               done ? "bg-muted text-muted-foreground" : "bg-pitch/15 text-pitch"
             }`}
           >
-            {done ? "Terminé (démo)" : "À venir"}
+            {done ? "Terminé (démo)" : "À venir (démo)"}
           </span>
         </div>
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
@@ -147,7 +149,7 @@ function MatchCard({ m, open, onToggle }: { m: Match; open: boolean; onToggle: (
             </div>
           ) : (
             <p className="text-sm text-muted-foreground">
-              Match pas encore joué. Les statistiques apparaîtront ici (données de démo).
+              Rencontre fictive à venir. Aucune statistique n’est disponible pour cet exemple ; aucune mise à jour en direct n’est prévue.
             </p>
           )}
         </div>

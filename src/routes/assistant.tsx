@@ -39,6 +39,11 @@ function Assistant() {
   const [typing, setTyping] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const idRef = useRef(1);
+  const replyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (replyTimer.current !== null) clearTimeout(replyTimer.current);
+  }, []);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -50,9 +55,10 @@ function Assistant() {
     setMessages((m) => [...m, { id: idRef.current++, role: "user", text: q }]);
     setInput("");
     setTyping(true);
-    setTimeout(() => {
+    replyTimer.current = setTimeout(() => {
       setMessages((m) => [...m, { id: idRef.current++, role: "bot", text: replyTo(q) }]);
       setTyping(false);
+      replyTimer.current = null;
     }, 600);
   };
 
@@ -85,7 +91,12 @@ function Assistant() {
             </div>
           </div>
           <button
-            onClick={() => setMessages([WELCOME])}
+            onClick={() => {
+              if (replyTimer.current !== null) clearTimeout(replyTimer.current);
+              replyTimer.current = null;
+              setTyping(false);
+              setMessages([WELCOME]);
+            }}
             className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
           >
             <RotateCcw className="size-4" /> Effacer

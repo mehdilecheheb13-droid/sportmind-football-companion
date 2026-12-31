@@ -10,6 +10,7 @@ export const NAV = [
   { to: "/classements", label: "Classements" },
   { to: "/statistiques", label: "Statistiques" },
   { to: "/assistant", label: "Assistant IA" },
+  { to: "/a-propos", label: "À propos" },
 ] as const;
 
 const linkBase =

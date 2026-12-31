@@ -1,48 +1,104 @@
-# Sportmind Football Companion
+# SportMind AI
 
-Create a modern and responsive web application called SportMind AI.
+SportMind AI est un prototype universitaire de tableau de bord football entièrement en français. Il rassemble les clubs, les matchs, les classements, les statistiques et un assistant conversationnel dans une interface adaptée aux ordinateurs et aux téléphones.
 
-The application is about football and artificial intelligence. The interface must be in French.
+Le design conserve un fond bleu nuit, des accents violets et verts, ainsi que les polices Sora et Manrope.
 
-Create these pages:
+**Application publiée :** https://sportmind-football-companion.lovable.app
 
-1. Accueil: a welcome page with the SportMind AI logo and navigation.
+## Données de démonstration et limites
 
-2. Équipes: information about Real Madrid, FC Barcelona, Manchester City, PSG and MC Alger.
+Tous les matchs, scores, classements et statistiques sont des **données de démonstration fictives**, sans lien avec des résultats réels et **sans mise à jour en direct**. Les noms de clubs sont réels, mais les performances présentées ne décrivent pas une saison réelle. Les fiches générales ne constituent pas une source officielle sur les clubs.
 
-3. Matchs: a list of sample football matches.
+L’« Assistant IA » fonctionne avec des règles simples et des mots-clés. **Aucun modèle d’intelligence artificielle, aucune API de résultats sportifs et aucun modèle de pronostics ne sont connectés.** Les exemples de buteurs utilisent des libellés fictifs. Le prototype ne nécessite ni compte utilisateur, ni base de données, ni clé d’API.
 
-4. Classements: a sample league table.
+## Fonctionnalités
 
-5. Statistiques: football statistics displayed with charts.
+| Page | Fonctionnalités |
+| --- | --- |
+| Accueil (`/`) | Présentation, résumés de démonstration et accès aux sections et aux clubs. |
+| Équipes (`/equipes`) | Sélection parmi Real Madrid, FC Barcelona, Manchester City, PSG et MC Alger ; fiches et performances fictives. |
+| Matchs (`/matchs`) | Filtres par statut et équipe ; détails, possession et tirs pour les exemples terminés. |
+| Classements (`/classements`) | Ligue fictive de 12 clubs ; tri des colonnes et surlignage d’une équipe. |
+| Statistiques (`/statistiques`) | Cinq graphiques : comparaison, profil de jeu, buts par journée, origine des buts et meilleurs buteurs ; indicateurs et légende interactifs. |
+| Assistant IA (`/assistant`) | Questions suggérées, messages libres, réponses à mots-clés et effacement de la conversation. |
+| À propos (`/a-propos`) | Objectif pédagogique, fonctionnalités, technologies et limites du prototype. |
 
-6. Assistant IA: a simple interactive football chatbot interface.
+La navigation principale est disponible sur ordinateur et dans un menu sur téléphone. Les tableaux et certaines listes se consultent par défilement horizontal sur les petits écrans.
 
-Design: dark navy background, purple and green accents, modern football dashboard, clean layout, responsive for computers and phones.
+## Technologies
 
-Use realistic sample data and clearly label it as demonstration data. Do not invent live match results or claim real AI integration without implementing it.
+- **React 19 et TypeScript** : interface interactive et typage strict.
+- **TanStack Start et TanStack Router** : rendu côté serveur et navigation par fichiers.
+- **TanStack Query** : fournisseur de gestion des requêtes présent dans l’application.
+- **Vite 8** : développement et compilation.
+- **Tailwind CSS 4** : styles et adaptation aux tailles d’écran.
+- **Recharts** : graphiques interactifs.
+- **Lucide React et composants Radix UI** : icônes et composants d’interface.
+- **Vitest et Testing Library** : tests automatisés.
+- **Bun** : gestion des dépendances, avec le fichier `bun.lock` du projet.
 
-Make all navigation links and basic interactions work. Build a complete, attractive prototype suitable for a university project.
+## Installation locale
 
-This project was built with [Lovable](https://lovable.dev).
+### Prérequis
 
-**Live app**: https://sportmind-football-companion.lovable.app
+- Git.
+- Bun installé et disponible dans le terminal.
+- Node.js 22.12 ou plus récent si les outils sont exécutés avec Node.js (compatibilité Vite 8).
 
-## Build with Lovable
+### Étapes
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c4d2d4af-8b13-4d0d-9702-8b0a68b0f934).
+1. Clonez le dépôt avec son URL depuis votre hébergeur Git, puis ouvrez son dossier. Remplacez les valeurs entre chevrons :
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+   ```sh
+   git clone <URL_DU_DEPOT>
+   cd <DOSSIER_DU_PROJET>
+   ```
 
-## Development
+2. Installez les dépendances en conservant le verrouillage du projet :
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+   ```sh
+   bun install --frozen-lockfile
+   ```
+
+3. Démarrez l’application :
+
+   ```sh
+   bun run dev
+   ```
+
+4. Ouvrez l’adresse affichée dans le terminal. Pour demander explicitement le port 8080 :
+
+   ```sh
+   bun run dev -- --port 8080
+   ```
+
+Aucun secret n’est nécessaire pour les fonctionnalités de démonstration. Le fichier `.env.example` est fourni à titre de référence ; ne placez jamais de secrets réels dans le dépôt.
+
+## Commandes utiles
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun run test -- --maxWorkers=2  # Tests automatisés
+bun run build                 # Compilation de production
+bun run preview               # Prévisualisation de la compilation
+bun run lint                  # Analyse du code
 ```
+
+## Organisation du projet
+
+```text
+src/routes/           Pages et disposition commune
+src/components/site/  Logo, navigation, pied de page et éléments partagés
+src/components/ui/    Composants d’interface
+src/data/demo.ts      Données de démonstration centralisées
+src/lib/assistant.ts  Réponses à mots-clés, sans modèle IA
+src/lib/standings.ts  Calcul des points et classement
+src/styles.css        Couleurs, polices et styles communs
+src/test/             Tests automatisés
+```
+
+Le fichier `src/routeTree.gen.ts` est généré automatiquement : ne le modifiez pas manuellement.
+
+## Développement avec Lovable
+
+Projet créé avec [Lovable](https://lovable.dev). Vous pouvez poursuivre les améliorations dans [l’éditeur du projet](https://lovable.dev/projects/c4d2d4af-8b13-4d0d-9702-8b0a68b0f934). La publication de l’application reste une étape distincte de l’enregistrement du code.

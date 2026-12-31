@@ -29,6 +29,8 @@ export const Route = createFileRoute("/statistiques")({
       { name: "description", content: "Graphiques de statistiques football : buts, possession, profil de jeu et buteurs (données de démonstration)." },
       { property: "og:title", content: "Statistiques — SportMind AI" },
       { property: "og:description", content: "Graphiques football interactifs sur une saison fictive." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Statistiques,
@@ -73,7 +75,7 @@ function Statistiques() {
       <PageHeader
         eyebrow="Analyse"
         title="Statistiques"
-        description="Saison fictive pour illustrer l'analyse de données. Survolez les graphiques et changez les indicateurs."
+        description="Données de démonstration issues d’une saison fictive, non mises à jour en direct. Survolez les graphiques et changez les indicateurs."
       />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-4">
